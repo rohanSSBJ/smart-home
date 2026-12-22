@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LDR jumper · AutoHome</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eaf0f4;color:#294151;font:16px/1.4 'Segoe UI',sans-serif}main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:95px 18px 90px}.toolbar{position:fixed;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:6px;background:#fff;border:1px solid #d4dfe5;border-radius:12px;z-index:2;box-shadow:0 4px 20px #29415112}.toolbar a,.toolbar button{border:0;background:none;color:#294151;display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border-radius:7px;cursor:pointer;text-decoration:none;font:600 15px 'Segoe UI',sans-serif;white-space:nowrap}.toolbar a{width:42px;padding:9px}.toolbar button[aria-pressed=true]{background:#dceee9;color:#146b54}.toolbar button:hover,.toolbar a:hover{background:#edf3f6}:focus-visible{outline:3px solid #168e88;outline-offset:3px}.toolbar svg{width:20px;height:20px}figure{margin:0;width:min(1100px,100%,calc((100svh - 235px)*1.65))}figure>svg{width:100%;display:block;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px #29415118}figcaption{text-align:center;margin:18px 0 0;font-size:16px}figcaption strong{color:#146b54}.status{position:fixed;bottom:0;left:0;right:0;padding:12px 18px;background:#fff4e9;border-top:1px solid #d8b89d;text-align:center;color:#7d4026;font-size:14px;z-index:2}.wire{fill:none;stroke:#2ee4a0;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #0007)}.target{fill:none;stroke:#2ee4a0;stroke-width:3}.halo{fill:#082f23;fill-opacity:.3}.label{font:600 17px 'Segoe UI',sans-serif;fill:white;paint-order:stroke;stroke:#103d2f;stroke-width:4;stroke-linejoin:round}.pin-label{font:600 23px 'Segoe UI',sans-serif;fill:#294151}.silk{font:600 19px 'Segoe UI',sans-serif;fill:#e5f4eb}.muted{fill:#81949e}.wire-hidden .wire,.wire-hidden .target,.wire-hidden .halo,.wire-hidden .label{display:none}[hidden]{display:none!important}@media(max-width:600px){main{padding:90px 8px 105px}.toolbar{top:10px;max-width:calc(100% - 16px);gap:0}.toolbar button{padding:8px 10px;font-size:14px}.status{font-size:13px}figcaption{font-size:15px}.toolbar a{width:36px}}
+</style></head><body>
+<nav class="toolbar" aria-label="LDR jumper views"><a href="/" title="3D board" aria-label="3D board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/></svg></a><button id="photo-button" aria-pressed="true">Your photo</button><button id="map-button" aria-pressed="false">Pin diagram</button><button id="wire-button" aria-pressed="true">Jumper</button></nav>
+<main>
+<figure id="photo-view">
+<svg viewBox="55 95 640 345" role="img" aria-labelledby="photo-title photo-desc">
+<title id="photo-title">Proposed J2A1 to J2 CH0 jumper, in the orientation of your Image 2</title><desc id="photo-desc">The original photo is unchanged. A green overlay identifies the lower post of each two-pin header, nearer R7 and farther from the ULN2003 chip. The proposal is inferred from front and rear photos; it is not a manufacturer-verified pinout.</desc>
+<image href="/ldr-front-photo.png" width="720" height="1280"/>
+<path class="wire" d="M396 287 V348 Q396 363 411 363 H464 Q479 363 479 348 V291"/>
+<circle class="halo" cx="396" cy="287" r="14"/><circle class="target" cx="396" cy="287" r="14"/>
+<circle class="halo" cx="479" cy="291" r="14"/><circle class="target" cx="479" cy="291" r="14"/>
+<text class="label" x="363" y="403">J2A1</text><text class="label" x="458" y="403">J2 · CH0</text>
+<path d="M388 384v-12m107 12v-12" stroke="#2ee4a0" stroke-width="2"/>
+</svg>
+<figcaption><strong>One jumper between the two circled posts.</strong> Photo orientation is unchanged.</figcaption>
+</figure>
+<figure id="map-view" hidden>
+<svg viewBox="0 0 1100 640" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Two-pin header connection diagram</title><desc id="map-desc">J2A1 and J2 each have an upper and a lower post in the orientation of Image 2. Leave the upper posts untouched. One female-to-female jumper joins the two lower posts, on the R7/LDR side. Do not place a jumper cap across the two posts of either header.</desc>
+<rect width="1100" height="640" fill="#216e4c"/>
+<rect x="75" y="60" width="350" height="110" rx="8" fill="#253238"/><text x="155" y="122" class="silk">ULN2003 / U1</text>
+<g fill="#b8c6c8"><path d="M90 50h15v20H90zm35 0h15v20h-15zm35 0h15v20h-15zm35 0h15v20h-15zm35 0h15v20h-15zm35 0h15v20h-15zm35 0h15v20h-15zm35 0h15v20h-15z"/></g>
+<circle cx="195" cy="345" r="68" fill="#b38f73" stroke="#e3e9d9" stroke-width="3"/><path d="M168 302h48v17h-41v17h41v17h-41v17h41v17h-48" fill="none" stroke="#604e43" stroke-width="6"/>
+<text x="155" y="445" class="silk">LDR</text><rect x="307" y="324" width="85" height="38" rx="4" fill="#263535" stroke="#d1d6ca" stroke-width="6"/><text x="317" y="406" class="silk">R7 · 1K</text>
+<text x="555" y="230" class="silk">J2A1</text><text x="817" y="230" class="silk">J2 · CH0</text>
+<rect x="561" y="263" width="90" height="190" rx="6" fill="#17282a"/><rect x="821" y="263" width="90" height="190" rx="6" fill="#17282a"/>
+<g fill="#cba44d" stroke="#886c31" stroke-width="3"><rect x="592" y="290" width="27" height="27"/><rect x="592" y="397" width="27" height="27"/><rect x="852" y="290" width="27" height="27"/><rect x="852" y="397" width="27" height="27"/></g>
+<g stroke="#9caead" stroke-width="3"><path d="m592 290 27 27m0-27-27 27m260-27 27 27m0-27-27 27"/></g>
+<text x="566" y="272" class="silk" style="font-size:15px">untouched</text><text x="826" y="272" class="silk" style="font-size:15px">untouched</text>
+<path class="wire" d="M605 410H865"/>
+<circle class="target" cx="605" cy="410" r="25"/><circle class="target" cx="865" cy="410" r="25"/>
+<text x="572" y="510" class="silk">R7 / LDR side</text>
+<rect x="946" y="450" width="120" height="130" rx="6" fill="#253238"/><text x="955" y="510" class="silk" style="font-size:16px">MCP3008</text><text x="990" y="540" class="silk">U4</text>
+</svg>
+<figcaption><strong>Lower post to lower post, as in your Image #2.</strong> Leave the upper posts untouched.</figcaption>
+</figure>
+</main>
+<div class="status"><strong>Pi unplugged before wiring.</strong> Proposed from PCB photo traces; manufacturer pinout and electrical continuity remain unverified. Don’t bridge the two posts within one header.</div>
+<script>
+const photo=document.getElementById('photo-view'),map=document.getElementById('map-view'),photoButton=document.getElementById('photo-button'),mapButton=document.getElementById('map-button'),wire=document.getElementById('wire-button');
+function view(isMap){photo.hidden=isMap;map.hidden=!isMap;photoButton.setAttribute('aria-pressed',String(!isMap));mapButton.setAttribute('aria-pressed',String(isMap))}photoButton.onclick=()=>view(false);mapButton.onclick=()=>view(true);wire.onclick=()=>{const show=wire.getAttribute('aria-pressed')!=='true';wire.setAttribute('aria-pressed',String(show));document.body.classList.toggle('wire-hidden',!show)};
+</script></body></html>

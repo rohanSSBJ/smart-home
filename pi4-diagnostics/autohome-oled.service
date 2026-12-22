@@ -1,0 +1,19 @@
+[Unit]
+Description=AutoHome live temperature humidity and gas OLED display
+After=local-fs.target systemd-udev-trigger.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=manoj
+SupplementaryGroups=gpio i2c spi
+WorkingDirectory=/home/manoj/smart_home_preflight_20261117T141533Z
+ExecStart=/home/manoj/smart_home_preflight_20261117T141533Z/.venv/bin/python -u /home/manoj/smart_home_preflight_20261117T141533Z/oled_demo.py
+Restart=always
+RestartSec=5
+TimeoutStopSec=10
+KillMode=control-group
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

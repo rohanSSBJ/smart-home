@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Vector3} from 'three';
+import {harnessCurve} from '../src/routing.js';
+test('rendered route meets both pins exactly, in either electrical direction',()=>{for(const [from,to]of [['pi','dht'],['oled','pi'],['mq','adc']]){const a=new Vector3(-10,.56,-3),b=new Vector3(3,.7,3.2);const curve=harnessCurve(a,b,{fromComponent:from,toComponent:to,lane:4});assert.ok(curve.getPoint(0).distanceTo(a)<1e-8);assert.ok(curve.getPoint(1).distanceTo(b)<1e-8);assert.ok(curve.getPoints(100).every(p=>[p.x,p.y,p.z].every(Number.isFinite)));}});
+test('dragged endpoints produce matching updated route ends',()=>{const a=new Vector3(-10,.56,-3),b=new Vector3(4,.54,3);b.add(new Vector3(2,0,1));const curve=harnessCurve(a,b,{fromComponent:'pi',toComponent:'trainer'});assert.ok(curve.getPoint(1).distanceTo(b)<1e-8);});
+test('separate lane indices generate distinct paths with shared endpoints',()=>{const a=new Vector3(-10,.56,-3),b=new Vector3(1,.7,3);const first=harnessCurve(a,b,{lane:0}),second=harnessCurve(a,b,{lane:9});assert.ok(first.getPoint(.4).distanceTo(second.getPoint(.4))>.1);assert.ok(first.getPoint(0).equals(second.getPoint(0)));assert.ok(first.getPoint(1).equals(second.getPoint(1)));});
+test('adjacent board-header jumpers stay local instead of taking the perimeter harness',()=>{const a=new Vector3(4.5,.54,4.55),b=new Vector3(4.5,.54,3.93);const curve=harnessCurve(a,b,{fromComponent:'trainer',toComponent:'trainer',lane:5});assert.ok(curve.getLength()<2);assert.ok(curve.getPoint(0).distanceTo(a)<1e-8);assert.ok(curve.getPoint(1).distanceTo(b)<1e-8);});

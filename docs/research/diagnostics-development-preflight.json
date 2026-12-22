@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-11-16T20:43:53.806453+00:00",
+  "command": "preflight",
+  "electrical_safety_verified_by_script": false,
+  "status": "SOFTWARE_CHECK_ONLY",
+  "model": "Not detected (this may not be a Pi)",
+  "python": "3.14.3",
+  "os": "Windows-11-10.0.26200-SP0",
+  "device_nodes": {
+    "/dev/i2c-*": [],
+    "/dev/spidev*": [],
+    "/dev/gpiochip*": []
+  },
+  "packages": {
+    "Adafruit-Blinka": "not installed / possibly supplied by apt",
+    "adafruit-circuitpython-dht": "not installed / possibly supplied by apt",
+    "adafruit-circuitpython-ssd1306": "not installed / possibly supplied by apt",
+    "gpiozero": "not installed / possibly supplied by apt",
+    "spidev": "not installed / possibly supplied by apt",
+    "lgpio": "not installed / possibly supplied by apt"
+  },
+  "note": "No GPIO/bus was opened or scanned. Device-node presence does not prove a sensor or trainer works."
+}

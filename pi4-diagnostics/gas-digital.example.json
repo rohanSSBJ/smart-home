@@ -1,0 +1,8 @@
+{
+  "bcm": null,
+  "physical_pin_order": null,
+  "power_path_verified": false,
+  "signal_route_verified": false,
+  "divider_installed": false,
+  "divider_resistors_ohms": [4700, 4700]
+}

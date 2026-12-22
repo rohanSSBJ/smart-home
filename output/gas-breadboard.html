@@ -1,0 +1,64 @@
+<div id="gas-breadboard">
+  <style>
+    #gas-breadboard { color:var(--foreground); }
+    #gas-breadboard svg { width:100%; display:block; }
+    #gas-breadboard text { fill:var(--foreground); font-family:ui-sans-serif,system-ui,sans-serif; }
+    #gas-breadboard .outline { fill:var(--background); stroke:var(--border); }
+    #gas-breadboard .hole { fill:var(--muted); stroke:var(--border); }
+    #gas-breadboard .strip { stroke:var(--foreground); opacity:.13; stroke-width:10; stroke-linecap:round; }
+    #gas-breadboard .lead { stroke:var(--foreground); stroke-width:2; fill:none; }
+    #gas-breadboard .wire { stroke:var(--blue); stroke-width:4; fill:none; stroke-linejoin:round; stroke-linecap:round; }
+    #gas-breadboard .ground { stroke:var(--foreground); }
+    #gas-breadboard .body { fill:var(--secondary); stroke:var(--foreground); }
+    #gas-breadboard .terminal { fill:var(--blue); stroke:var(--background); stroke-width:1.5; }
+    #gas-breadboard .ground-dot { fill:var(--foreground); }
+  </style>
+  <svg role="img" aria-label="Breadboard left half, columns A to E. Gas D0 wire enters A10. Resistor one spans B10 to B15. Pi physical pin 11 wire enters E15. Resistor two spans D15 to D20. Trainer J4 ground wire enters E20. Each numbered row connects horizontally from A to E."></svg>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('gas-breadboard');
+  const svg=root.querySelector('svg');
+  const ns='http://www.w3.org/2000/svg';
+  function draw() {
+    svg.replaceChildren();
+    const w=Math.max(300,Math.round(root.getBoundingClientRect().width));
+    svg.setAttribute('viewBox',`0 0 ${w} 580`);
+    svg.setAttribute('height','580');
+    const x0=w>500?90:38, pitch=24;
+    const x=c=>x0+c*pitch, y=r=>112+(r-8)*25;
+    const labelX=x(4)+44;
+    function el(tag,attrs,text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!==undefined)e.textContent=text;svg.append(e);return e;}
+    function text(px,py,s,extra={}){return el('text',{x:px,y:py,...extra},s);}
+    function line(x1,y1,x2,y2,cls){el('line',{x1,y1,x2,y2,class:cls});}
+    function wire(points,cls='wire'){el('polyline',{points,class:cls});}
+    text(x0-15,23,'Breadboard • left half (A–E)');
+    el('rect',{x:x0-20,y:75,width:136,height:407,rx:9,class:'outline'});
+    el('rect',{x:x0+122,y:75,width:8,height:407,rx:3,fill:'var(--muted)'});
+    ['A','B','C','D','E'].forEach((c,i)=>text(x(i),97,c,{'text-anchor':'middle'}));
+    for(let r=8;r<=22;r++){
+      if([10,15,20].includes(r))line(x(0),y(r),x(4),y(r),'strip');
+      text(x0-26,y(r)+4,String(r),{'text-anchor':'end',class:'text-small'});
+      for(let c=0;c<5;c++)el('circle',{cx:x(c),cy:y(r),r:3.6,class:'hole'});
+    }
+    function resistor(c,r1,r2,name){
+      const xx=x(c),mid=(y(r1)+y(r2))/2;
+      line(xx,y(r1),xx,mid-28,'lead');line(xx,mid+28,xx,y(r2),'lead');
+      el('rect',{x:xx-8,y:mid-28,width:16,height:56,rx:5,class:'body'});
+      text(xx+15,mid-4,name);text(xx+15,mid+15,'4.7 kΩ');
+    }
+    resistor(1,10,15,'R1');resistor(3,15,20,'R2');
+    wire(`${x(0)},${y(10)} ${x(0)},51 ${labelX-10},51`);
+    text(labelX,47,'Gas J3A1 D0');text(labelX,66,'→ A10',{'class':'text-small'});
+    wire(`${x(4)},${y(15)} ${labelX-12},${y(15)} ${labelX-12},${y(15)-34} ${labelX},${y(15)-34}`);
+    text(labelX,y(15)-44,'Pi pin 11');text(labelX,y(15)-24,'GPIO17 → E15',{'class':'text-small'});
+    wire(`${x(4)},${y(20)} ${labelX-12},${y(20)} ${labelX-12},${y(20)+31} ${labelX},${y(20)+31}`,'wire ground');
+    text(labelX,y(20)+25,'Trainer J4 GND');text(labelX,y(20)+45,'→ E20',{'class':'text-small'});
+    [[0,10],[4,15],[4,20]].forEach(([c,r])=>el('circle',{cx:x(c),cy:y(r),r:5,class:r===20?'terminal ground-dot':'terminal'}));
+    text(x0-15,509,'R1: B10 ↔ B15');
+    text(x0-15,531,'R2: D15 ↔ D20');
+    text(x0-15,559,'Same row A–E = connected',{'class':'text-small'});
+  }
+  new ResizeObserver(draw).observe(root);draw();
+})();
+</script>

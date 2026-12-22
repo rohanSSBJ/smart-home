@@ -1,0 +1,17 @@
+{
+  "bcm": 17,
+  "physical_pin_order": [
+    "A0",
+    "D0",
+    "GND",
+    "VCC"
+  ],
+  "power_path_verified": false,
+  "signal_route_verified": false,
+  "divider_installed": false,
+  "divider_resistors_ohms": [
+    4700,
+    4700
+  ],
+  "plan_note": "Unpowered assembly plan only. User reported J3A1 order. VCC uses Pi physical 2 directly; GND shared J4; D0 through two 4.7k resistors to physical 11 / BCM17. J3, J5 and A0 remain unconnected. Awaiting assembly verification before GPIO testing."
+}

@@ -1,0 +1,7 @@
+{
+  "timestamp_utc": "2026-11-16T20:43:54.082274+00:00",
+  "command": "dht22",
+  "electrical_safety_verified_by_script": false,
+  "status": "BLOCKED_CONFIGURATION",
+  "error": "dht22: wiring_verified is not true. Header positions alone do not establish wiring."
+}

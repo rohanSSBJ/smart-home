@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gas sensor · Breadboard wiring</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#18232d;font:16px/1.45 system-ui,sans-serif}header{display:flex;align-items:center;gap:20px;padding:14px 24px;background:#fff;border-bottom:1px solid #d4dce3}header a{color:inherit;text-decoration:none}header strong{font-weight:600}header span{margin-left:auto;color:#9b3b13;font-size:14px}main{max-width:1250px;margin:auto;padding:12px 20px 24px}.view{overflow:auto;background:#fff;border-radius:12px}svg{display:block;width:100%;min-width:760px;height:auto}svg text{font-family:system-ui,sans-serif;fill:#243340;font-size:17px}svg .small{font-size:14px;fill:#556775}svg .pin{fill:#172936;stroke:#fff;stroke-width:2}svg .wire{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}svg .lead{stroke:#7a8790;stroke-width:3}svg .rowline{stroke-width:13;stroke-linecap:round;opacity:.17}svg .hole{fill:#c7cdd0;stroke:#929da4;stroke-width:1}svg .rbody{fill:#eddfba;stroke:#a38b5d;stroke-width:1.5}.legend{display:flex;flex-wrap:wrap;gap:8px 25px;padding:16px 5px;font-size:15px}.legend b{font-weight:600}.note{margin:0 5px;color:#52616c;font-size:14px}@media(max-width:650px){header{padding:12px;gap:12px;flex-wrap:wrap}header span{margin:0}main{padding:10px}.note{margin-top:8px}}
+</style></head><body>
+<header><a href="/">‹ Board</a><strong>Gas sensor · breadboard</strong><span>Unplug Pi power before wiring</span></header>
+<main><div class="view"><svg id="diagram" viewBox="0 0 1120 790" role="img" aria-labelledby="title desc">
+<title id="title">Gas D0 voltage divider on a breadboard</title><desc id="desc">Gas J3A1 D0 to A10. R1 4.7 kiloohms from B10 to B15. E15 to Raspberry Pi physical pin 11, GPIO17. R2 4.7 kiloohms from D15 to D20. E20 to trainer J4 ground. Holes A through E in the same numbered row connect internally. The right half and power rails are unused.</desc>
+<rect x="412" y="150" width="448" height="535" rx="18" fill="#f7f7f4" stroke="#c3cbd0" stroke-width="2"/>
+<rect x="634" y="178" width="25" height="479" rx="6" fill="#dce1e3"/>
+<g id="holes"></g>
+<text x="700" y="171" class="small">centre gap</text>
+<text x="757" y="674" text-anchor="middle" class="small">F–J unused</text>
+<rect x="35" y="222" width="230" height="143" rx="10" fill="#e6f0fa" stroke="#9bb8d0"/>
+<text x="54" y="251">Gas module · J3A1</text><text x="54" y="294" font-weight="600">D0</text>
+<text x="54" y="327" class="small">A0 stays disconnected</text><text x="54" y="348" class="small">Existing VCC / GND retained</text>
+<polyline points="265,290 472,290" class="wire" stroke="#d27b14"/>
+<text x="326" y="273" text-anchor="middle">A10</text>
+<line x1="500" y1="290" x2="500" y2="331" class="lead"/><line x1="500" y1="399" x2="500" y2="440" class="lead"/>
+<rect x="490" y="331" width="20" height="68" rx="6" class="rbody"/>
+<g stroke-width="5"><line x1="491" y1="344" x2="509" y2="344" stroke="#ebc72c"/><line x1="491" y1="357" x2="509" y2="357" stroke="#8d48b4"/><line x1="491" y1="370" x2="509" y2="370" stroke="#b74332"/><line x1="491" y1="388" x2="509" y2="388" stroke="#ac8d39"/></g>
+<text x="370" y="354" text-anchor="end">R1 · 4.7 kΩ</text><text x="370" y="378" text-anchor="end" class="small">B10 ↔ B15</text>
+<line x1="370" y1="365" x2="484" y2="365" stroke="#91a0aa"/>
+<line x1="556" y1="440" x2="556" y2="481" class="lead"/><line x1="556" y1="549" x2="556" y2="590" class="lead"/>
+<rect x="546" y="481" width="20" height="68" rx="6" class="rbody"/>
+<g stroke-width="5"><line x1="547" y1="494" x2="565" y2="494" stroke="#ebc72c"/><line x1="547" y1="507" x2="565" y2="507" stroke="#8d48b4"/><line x1="547" y1="520" x2="565" y2="520" stroke="#b74332"/><line x1="547" y1="538" x2="565" y2="538" stroke="#ac8d39"/></g>
+<text x="370" y="504" text-anchor="end">R2 · 4.7 kΩ</text><text x="370" y="528" text-anchor="end" class="small">D15 ↔ D20</text><line x1="370" y1="515" x2="540" y2="515" stroke="#91a0aa"/>
+<polyline points="584,440 646,440 646,100 942,100 942,381" class="wire" stroke="#2389cc"/>
+<rect x="896" y="382" width="198" height="111" rx="10" fill="#e3f0f8" stroke="#8cb5d0"/>
+<text x="911" y="408">Raspberry Pi</text><text x="911" y="435" font-weight="600">Physical pin 11</text><text x="911" y="461">GPIO17</text><text x="911" y="483" class="small">Breadboard E15</text>
+<text x="672" y="85" fill="#2389cc">Signal to Pi · E15</text>
+<polyline points="584,590 646,590 646,765 943,765 943,624" class="wire" stroke="#34434d"/>
+<rect x="896" y="547" width="198" height="76" rx="10" fill="#edf0f2" stroke="#a5b1b8"/>
+<text x="911" y="577" font-weight="600">Trainer J4 GND</text><text x="911" y="604" class="small">Breadboard E20</text>
+<text x="940" y="706" text-anchor="middle" class="small">Shared with Pi ground</text>
+<g id="terminals"></g>
+</svg></div>
+<div class="legend"><span><b>D0 wire:</b> A10</span><span><b>Pi pin 11 wire:</b> E15</span><span><b>J4 GND wire:</b> E20</span><span><b>R1:</b> B10–B15</span><span><b>R2:</b> D15–D20</span></div>
+<p class="note">Holes A–E in the same numbered row connect internally; different rows do not. All five connections use the A–E half. No power rail connection is needed for this divider. Leave J3 untouched. Physical pin 11 is GPIO17; it is not physical pin 17.</p>
+</main><script>
+const ns='http://www.w3.org/2000/svg';
+function add(parent,tag,attrs,text){const e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;parent.append(e);}
+const grid=document.getElementById('holes');
+const xs=[472,500,528,556,584,696,724,752,780,808];
+xs.forEach((x,i)=>add(grid,'text',{x,y:204,'text-anchor':'middle',class:'small'},'ABCDEFGHIJ'[i]));
+for(let r=8;r<=22;r++){
+ const y=230+(r-8)*30;
+ if([10,15,20].includes(r))add(grid,'line',{x1:472,y1:y,x2:584,y2:y,class:'rowline',stroke:r===10?'#d27b14':r===15?'#2389cc':'#34434d'});
+ add(grid,'text',{x:446,y:y+5,'text-anchor':'end',class:'small'},r);
+ xs.forEach(x=>add(grid,'circle',{cx:x,cy:y,r:4,class:'hole'}));
+}
+const term=document.getElementById('terminals');
+[[472,290,'#d27b14'],[500,290,'#7a8790'],[500,440,'#7a8790'],[556,440,'#7a8790'],[584,440,'#2389cc'],[556,590,'#7a8790'],[584,590,'#34434d']].forEach(([x,y,color])=>add(term,'circle',{cx:x,cy:y,r:5.5,fill:color,stroke:'#fff','stroke-width':1.5}));
+</script></body></html>

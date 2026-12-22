@@ -1,0 +1,26 @@
+# Local dependencies and generated output
+**/node_modules/
+**/dist/
+**/__pycache__/
+*.py[cod]
+.playwright-mcp/
+*.zip
+*.tar.gz
+*.log
+
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+
+# Operator-specific context, reports and hosting identity
+AUTOHOME_AGENT_CONTEXT.md
+docs/research/pi4-preflight/
+wiring-lab/.openai/
+pi4-diagnostics/vendor/*
+!pi4-diagnostics/vendor/font5x8.bin
